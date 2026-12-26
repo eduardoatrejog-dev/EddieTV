@@ -1,0 +1,133 @@
+/* Text in English and Spanish. ES5 only: must parse on Chromium 56. */
+(function (root) {
+  'use strict';
+  var E = root.Eddie = root.Eddie || {};
+
+  var STR = {
+    en: {
+      settings: 'Settings', apps: 'Apps', scores: 'Scores', done: 'Done',
+      addApps: 'Add apps', addAppsSub: 'From this TV',
+      moduleSub: 'TizenBrew module', appSub: 'On this TV',
+      noApps: 'TizenBrew isn’t responding, so there is nothing to open yet.',
+      looking: 'Looking for your apps…',
+      opening: 'Opening {name}…',
+      openFailed: '{name} didn’t open. {why}',
+      whyGone: 'Close EddieTV and open it again from TizenBrew.',
+      whyMissing: 'It may have been uninstalled.',
+      whyRefused: 'The TV refused the request.',
+      whyTimeout: 'The TV took too long. You can try again.',
+      whySlow: 'The TV is slow to respond, so it may still appear.',
+      whyBusy: 'The TV is still opening another app. Wait a moment.',
+      language: 'Language', languageName: 'English',
+      clock: 'Clock', clock12: '12-hour', clock24: '24-hour',
+      wallpaper: 'Wallpaper', wpCustom: 'Your image',
+      wp_onyx: 'Onyx', wp_ember: 'Ember', wp_tide: 'Tide', wp_dusk: 'Dusk', wp_pine: 'Pine', wp_slate: 'Slate',
+      customWp: 'Use your own image', customWpHint: 'Web address of a picture (http or https)',
+      save: 'Save', cancel: 'Cancel',
+      wpBad: 'That address can’t be used. It should look like https://example.com/picture.jpg.',
+      wpFail: 'The picture didn’t load. Check the address.',
+      wpBig: 'That picture is too large for this TV. Use one up to 2560 × 1440.',
+      wpNotShown: 'Your picture couldn’t be shown, so the background is black for now.',
+      wpCrashed: 'EddieTV closed twice while loading your picture, so the wallpaper is back to Onyx.',
+      wpLoading: 'Checking the picture…', wpSaved: 'Wallpaper saved',
+      animations: 'Animations', on: 'On', off: 'Off',
+      showScores: 'Show scores',
+      manageApps: 'Choose apps',
+      manageHint: 'Press OK to add or remove an app from the home screen.',
+      pinned: 'On home', pinLimit: 'The home screen holds up to {n} apps.',
+      thisTv: 'What works on this TV', reset: 'Reset EddieTV',
+      resetAsk: 'Reset EddieTV?', resetBody: 'This clears your language, wallpaper and chosen apps.',
+      resetDone: 'EddieTV was reset',
+      exitAsk: 'Leave EddieTV?', exitBody: 'You’ll return to TizenBrew. To go straight to TV, hold the Back button.',
+      stay: 'Stay', leave: 'Leave', holdBack: 'Hold the Back button to close.',
+      tEngine: 'Web engine', tScreen: 'Screen', tStorage: 'Saved settings', tBrew: 'TizenBrew link',
+      tLaunch: 'Opening installed apps', tScores: 'Scores service',
+      tHdmi: 'HDMI and PS5 switching', tPc: 'PC streaming', tLive: 'Live scores',
+      ok: 'Working', no: 'Not working', waiting: 'Checking…', offByYou: 'Turned off',
+      storageMem: 'Won’t be kept after closing',
+      appsFound: 'App list works, {n} found', appsDenied: 'Connected, but no app list',
+      hdmiWhy: 'Not possible from a TizenBrew module. Use the Source button.',
+      pcWhy: 'No tested client for Tizen 4.0.',
+      liveWhy: 'The free service has results and fixtures only.',
+      barca: 'FC Barcelona', nba: 'NBA', last: 'Last', next: 'Next', final: 'Final',
+      noGames: 'No games listed.',
+      scoresFail: 'Scores didn’t load. Press OK to try again.',
+      scoresLoading: 'Loading scores…',
+      scoresUpdated: 'Updated: {time} (data from TheSportsDB)',
+      scoresOld: 'Couldn’t refresh. Last update: {time} (data from TheSportsDB)',
+      scoresWait: 'Scores were just updated.',
+      scoresFailWait: 'Still can’t load scores. Try again in a minute.',
+      today: 'Today', tomorrow: 'Tomorrow', yesterday: 'Yesterday'
+    },
+    es: {
+      settings: 'Ajustes', apps: 'Aplicaciones', scores: 'Marcadores', done: 'Listo',
+      addApps: 'Añadir apps', addAppsSub: 'De esta TV',
+      moduleSub: 'Módulo de TizenBrew', appSub: 'En esta TV',
+      noApps: 'TizenBrew no responde, así que aún no hay nada que abrir.',
+      looking: 'Buscando tus aplicaciones…',
+      opening: 'Abriendo {name}…',
+      openFailed: '{name} no se abrió. {why}',
+      whyGone: 'Cierra EddieTV y vuelve a abrirlo desde TizenBrew.',
+      whyMissing: 'Es posible que se haya desinstalado.',
+      whyRefused: 'La TV rechazó la solicitud.',
+      whyTimeout: 'La TV tardó demasiado. Puedes intentarlo de nuevo.',
+      whySlow: 'La TV responde con lentitud, así que aún podría aparecer.',
+      whyBusy: 'La TV aún está abriendo otra aplicación. Espera un momento.',
+      language: 'Idioma', languageName: 'Español',
+      clock: 'Reloj', clock12: '12 horas', clock24: '24 horas',
+      wallpaper: 'Fondo', wpCustom: 'Tu imagen',
+      wp_onyx: 'Ónix', wp_ember: 'Brasa', wp_tide: 'Marea', wp_dusk: 'Ocaso', wp_pine: 'Pino', wp_slate: 'Pizarra',
+      customWp: 'Usar tu propia imagen', customWpHint: 'Dirección web de una imagen (http o https)',
+      save: 'Guardar', cancel: 'Cancelar',
+      wpBad: 'Esa dirección no se puede usar. Debe parecerse a https://example.com/foto.jpg.',
+      wpFail: 'La imagen no se cargó. Revisa la dirección.',
+      wpBig: 'La imagen es demasiado grande para esta TV. Usa una de hasta 2560 × 1440.',
+      wpNotShown: 'No se pudo mostrar tu imagen, así que el fondo es negro por ahora.',
+      wpCrashed: 'EddieTV se cerró dos veces al cargar tu imagen, así que el fondo vuelve a ser Ónix.',
+      wpLoading: 'Comprobando la imagen…', wpSaved: 'Fondo guardado',
+      animations: 'Animaciones', on: 'Sí', off: 'No',
+      showScores: 'Mostrar marcadores',
+      manageApps: 'Elegir aplicaciones',
+      manageHint: 'Pulsa OK para añadir o quitar una aplicación del inicio.',
+      pinned: 'En inicio', pinLimit: 'En el inicio caben hasta {n} aplicaciones.',
+      thisTv: 'Qué funciona en esta TV', reset: 'Restablecer EddieTV',
+      resetAsk: '¿Restablecer EddieTV?', resetBody: 'Se borrarán el idioma, el fondo y las aplicaciones elegidas.',
+      resetDone: 'EddieTV se restableció',
+      exitAsk: '¿Salir de EddieTV?', exitBody: 'Volverás a TizenBrew. Para ir directo a la TV, mantén pulsado Atrás.',
+      stay: 'Quedarme', leave: 'Salir', holdBack: 'Mantén pulsado Atrás para cerrar.',
+      tEngine: 'Motor web', tScreen: 'Pantalla', tStorage: 'Ajustes guardados', tBrew: 'Conexión con TizenBrew',
+      tLaunch: 'Abrir apps instaladas', tScores: 'Servicio de marcadores',
+      tHdmi: 'Cambio a HDMI y PS5', tPc: 'Streaming desde PC', tLive: 'Marcadores en vivo',
+      ok: 'Funciona', no: 'No funciona', waiting: 'Comprobando…', offByYou: 'Desactivado',
+      storageMem: 'No se conservarán al cerrar',
+      appsFound: 'La lista funciona, {n} apps', appsDenied: 'Conectado, pero sin lista de apps',
+      hdmiWhy: 'No es posible desde un módulo de TizenBrew. Usa el botón Fuente.',
+      pcWhy: 'No hay cliente probado para Tizen 4.0.',
+      liveWhy: 'El servicio gratuito solo tiene resultados y calendario.',
+      barca: 'FC Barcelona', nba: 'NBA', last: 'Último', next: 'Próximo', final: 'Final',
+      noGames: 'No hay partidos en la lista.',
+      scoresFail: 'No se cargaron los marcadores. Pulsa OK para reintentar.',
+      scoresLoading: 'Cargando marcadores…',
+      scoresUpdated: 'Actualizado: {time} (datos de TheSportsDB)',
+      scoresOld: 'No se pudo actualizar. Última vez: {time} (datos de TheSportsDB)',
+      scoresWait: 'Los marcadores se acaban de actualizar.',
+      scoresFailWait: 'Los marcadores siguen sin cargar. Inténtalo en un minuto.',
+      today: 'Hoy', tomorrow: 'Mañana', yesterday: 'Ayer'
+    }
+  };
+
+  var lang = 'en';
+  E.i18n = {
+    strings: STR,
+    setLang: function (l) { lang = STR[l] ? l : 'en'; },
+    lang: function () { return lang; },
+    t: function (key, vars) {
+      var s = STR[lang][key];
+      if (s === undefined) { s = STR.en[key]; }
+      if (s === undefined) { return key; }
+      return s.replace(/\{(\w+)\}/g, function (m, k) {
+        return vars && vars[k] !== undefined ? String(vars[k]) : m;
+      });
+    }
+  };
+})(typeof window !== 'undefined' ? window : this);
